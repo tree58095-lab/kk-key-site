@@ -1,0 +1,79 @@
+--[=[
+ d888b  db    db d888888b      .d888b.      db      db    db  .d8b.  
+88' Y8b 88    88   `88'        VP  `8D      88      88    88 d8' `8b 
+88      88    88    88            odD'      88      88    88 88ooo88 
+88  ooo 88    88    88          .88'        88      88    88 88~~~88 
+88. ~8~ 88b  d88   .88.        j88.         88booo. 88b  d88 88   88    @uniquadev
+ Y888P  ~Y8888P' Y888888P      888888D      Y88888P ~Y8888P' YP   YP  CONVERTER 
+
+designed using localmaze gui creator
+]=]
+
+local LMG2L = {};
+
+LMG2L["ScreenGui_1"] = Instance.new("ScreenGui", game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"));
+LMG2L["ScreenGui_1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+
+
+LMG2L["Main_2"] = Instance.new("Frame", LMG2L["ScreenGui_1"]);
+LMG2L["Main_2"]["BorderSizePixel"] = 2;
+LMG2L["Main_2"]["BackgroundColor3"] = Color3.fromRGB(33, 33, 33);
+LMG2L["Main_2"]["Size"] = UDim2.new(0, 318, 0, 162);
+LMG2L["Main_2"]["Position"] = UDim2.new(0, 204, 0, 46);
+LMG2L["Main_2"]["BorderColor3"] = Color3.fromRGB(255, 113, 23);
+LMG2L["Main_2"]["Name"] = [[Main]];
+
+
+LMG2L["TextLabel_3"] = Instance.new("TextLabel", LMG2L["Main_2"]);
+LMG2L["TextLabel_3"]["TextWrapped"] = true;
+LMG2L["TextLabel_3"]["BorderSizePixel"] = 2;
+LMG2L["TextLabel_3"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+LMG2L["TextLabel_3"]["TextScaled"] = true;
+LMG2L["TextLabel_3"]["BackgroundColor3"] = Color3.fromRGB(60, 60, 60);
+LMG2L["TextLabel_3"]["TextColor3"] = Color3.fromRGB(255, 113, 23);
+LMG2L["TextLabel_3"]["Size"] = UDim2.new(0, 318, 0, 18);
+LMG2L["TextLabel_3"]["BorderColor3"] = Color3.fromRGB(255, 113, 23);
+LMG2L["TextLabel_3"]["Text"] = [[DragonX hub V1.0]];
+
+
+LMG2L["TextButton_4"] = Instance.new("TextButton", LMG2L["Main_2"]);
+LMG2L["TextButton_4"]["TextWrapped"] = true;
+LMG2L["TextButton_4"]["BorderSizePixel"] = 2;
+LMG2L["TextButton_4"]["TextScaled"] = true;
+LMG2L["TextButton_4"]["TextColor3"] = Color3.fromRGB(255, 113, 23);
+LMG2L["TextButton_4"]["BackgroundColor3"] = Color3.fromRGB(61, 61, 61);
+LMG2L["TextButton_4"]["Size"] = UDim2.new(0, 66, 0, 30);
+LMG2L["TextButton_4"]["BorderColor3"] = Color3.fromRGB(255, 113, 23);
+LMG2L["TextButton_4"]["Text"] = [[Polaria]];
+LMG2L["TextButton_4"]["Position"] = UDim2.new(0, 8, 0, 28);
+
+
+LMG2L["PolariaScript_5"] = Instance.new("LocalScript", LMG2L["TextButton_4"]);
+LMG2L["PolariaScript_5"]["Name"] = [[PolariaScript]];
+
+
+LMG2L["DragScript_6"] = Instance.new("LocalScript", LMG2L["Main_2"]);
+LMG2L["DragScript_6"]["Name"] = [[DragScript]];
+
+
+local function C_5()
+	local script = LMG2L["PolariaScript_5"];
+	local button = script.Parent	
+	
+	button.MouseButton1Click:Connect(function()	
+		task.spawn(function()	
+			pcall(function()	
+				loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Polaria-LoadString-61107"))()	
+			end)	
+		end)	
+	end)	
+end;
+task.spawn(C_5);
+local function C_6()
+	local script = LMG2L["DragScript_6"];
+	script.Parent.Active = true	
+	script.Parent.Draggable = true	
+end;
+task.spawn(C_6);
+
+return LMG2L["ScreenGui_1"], require;
